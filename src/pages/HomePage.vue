@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { nanoid } from 'nanoid'
 import AddTodo from '@components/AddTodo.vue'
 import ActiveTodos from '@components/ActiveTodos.vue'
 import { useTodoStore } from '@store/todoStore'
@@ -18,9 +17,8 @@ const addTodo = () => {
       editingId.value = null
     } else {
       todoStore.addTodo({
-        id: nanoid(),
         title: trimmed,
-        completed: false,
+        completed: false
       })
     }
     todoRef.value = ''
